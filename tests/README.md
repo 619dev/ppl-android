@@ -12,7 +12,7 @@ cd android
 ./gradlew assembleRelease lintRelease
 ```
 
-The three security suites cover authenticated messaging, signed groups and synchronization. The localization suite checks 92 security keys across eight languages. Native-device runtime acceptance is still pending.
+The five security suites cover authenticated messaging, signed groups and synchronization. The localization suite checks 99 security keys across eight languages. Native-device runtime acceptance is still pending.
 
 ## Cryptographic and synchronization coverage
 
@@ -81,9 +81,8 @@ Membership changes advance a server-enforced monotonic epoch under a group row
 lock. Old sender-key publications cannot authorize sends in a new epoch. Uploads
 must cover exactly the current recipients, including an encrypted self copy,
 and each sender can publish only once per epoch. The same lock serializes sends
-and uploads against leave/kick/join. Online clients rotate on notification;
-offline clients discover the durable epoch when reconnecting and before sending.
-Sending fails if a member lacks published keys or if the sender’s published keys do not match the local keys.
+and uploads against leave/kick/join. Clients retire stale keys on notification and check the durable epoch before publishing on demand at send time.
+Missing member public keys prevent key distribution. New group messages use Sender Key encryption without a text appearance layer. Older group messages can still use their original text appearance password.
 
 Historical distributions for continuing recipients are retained by epoch,
 including distributions authored by members who later leave. All distributions
@@ -118,7 +117,7 @@ on focus/visibility and update labels and badges on trust changes.
 
 ## Eight-language validation
 
-Run `npm run test:i18n` from the repository root to validate all 92 security-related text keys
+Run `npm run test:i18n` from the repository root to validate all 99 security-related text keys
 in Chinese, English, Japanese, Korean, French, German, Russian and Spanish.
 The suite checks explicit coverage (without fallback), duplicate keys,
 placeholder consistency, current-language error rendering and verbatim handling
@@ -129,20 +128,27 @@ of protocol constants and user-supplied text.
 
 Use two compatible native clients to verify password setup/unlock, both directions of the handshake, profile refresh, focus/visibility refresh and changed-key rejection. Reopen profiles while verification is pending to confirm that challenges survive and retries are throttled. Send in a group with a member who has not completed private verification. Exercise leave/kick, offline reconnect and pending-key recovery. On the matching server, check one-sided friendship repair and contact refresh after adding or removing a friend. Check narrow portrait, landscape, and keyboard-open layouts. Check all eight languages, especially interpolated errors, verification prompts and the green badge's meaning.
 
-The Android 3.1.8 (30108) release target is [GitHub Releases](https://github.com/619dev/ppl-android/releases/tag/v3.1.8), using immutable source tag `v3.1.8`. Automated client tests do not replace native-device acceptance or validate upstream Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. Message signing does not end-to-end encrypt uploaded file bytes, and no upgrade can recreate previously lost keys.
+The Android 3.2.0 (30200) release target is [GitHub Releases](https://github.com/619dev/ppl-android/releases/tag/v3.2.0), using immutable source tag `v3.2.0`. Automated client tests do not replace native-device acceptance or validate upstream Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. Message signing does not end-to-end encrypt uploaded file bytes, and no upgrade can recreate previously lost keys.
 
-For mobile layout checks, open login and chat at 320, 375, 393 and 440 CSS px, then rotate to landscape. Check safe-area padding, scrolling to the login controls and access to the composer. For friendship checks, accept and remove a contact from two connected clients and verify both lists after reconnect. Seed a one-sided accepted row and restart twice to check reciprocal repair and timer preservation.
+For mobile layout checks, open login and chat at 320, 375, 393 and 440 CSS px, then rotate to landscape. Check safe-area padding, scrolling to the login controls and access to the composer. For friendship checks, accept and remove a contact from two connected clients and verify both lists after reconnect. Seed a one-sided accepted row and run manual repair twice to check idempotence and timer preservation.
 
 ## Cache and account checks
 
-Run `npm run test:media-cache` to verify persistent cache reuse, offline fallback, concurrent download deduplication, reconnect refresh, and account isolation. The localization suite covers account deletion and password recovery in all eight languages.
+Run `npm run test:media-cache` to verify persistent cache reuse, offline fallback, concurrent download deduplication, reuse after reconnect, and account isolation. The localization suite covers account deletion and password recovery in all eight languages.
 
 On an isolated installation with disposable accounts, verify the inactivity settings, immediate deletion, and deadline renewal after sign-in. Verify that refresh leaves the deadline unchanged. Check that a 2FA password reset revokes existing sessions, accepts each authenticator time step once, and limits failed attempts.
 
 See the [main README](../README_EN.md), [中文说明](../README.md), and [F-Droid release guide](../fdroid/README.md). Deployment and server migration guidance is maintained in the [upstream repository](https://github.com/619dev/PaperPhoneLite). The client suites provide regression coverage with real cryptography and mocked transport/persistence; they are not an independent audit or native-device UI test.
 
-## 3.1.8 shared frontend acceptance
+## 3.2.0 shared frontend acceptance
 
-- Confirm the Profile footer reads `PaperPhoneLite v3.1.8`. Complete mutual verification and check the contact badge, signed group indicator, and pending-key and signature warning icons.
+- Confirm the Profile footer reads `PaperPhoneLite v3.2.0`. Complete mutual verification and check the contact badge, signed group indicator, and pending-key and signature warning icons.
 - Open the emoji picker, send an emoji, locate it in Recent, and send a sticker.
 - Check the QR scanner and language picker. On Android, verify Tor still gates sign-in and password recovery.
+
+## 3.2.0 administration and encrypted attachments
+
+- Run `npm run test:security` for staged identity replacement and group attachment checks, including same-origin onion fetches, offline ciphertext reuse, size limits and tamper rejection.
+- In the upstream repository’s `server/`, run `PP_GROUP_TEST_MYSQL_SOCKET=/path/to/isolated/mysql.sock cargo test --locked -- --include-ignored` against a disposable MySQL instance. The fixtures create temporary databases and test migration, authorization, blocked friendship repair, session revocation, second-factor login, stale device rejection and group key rotation.
+- Verify that an empty `ADMIN_PASSWORD` leaves the console unavailable. On a disposable server, set a unique password, open the configured path through Tor, check both directories and reset a test account. Verify the pending state, complete login on one updated device and compare safety numbers again.
+- Check locked text appearance, dismissal for one visit and per-account opt-out in Profile. Exchange group images, videos, voice notes and files between updated clients. Confirm private attachments and older group files still open.

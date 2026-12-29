@@ -287,7 +287,13 @@ export const en: Record<string, string> = {
   // Chat encryption
   'chat.settings': 'Chat Settings',
   'chat.e2e_enabled': 'End-to-End Encryption Enabled',
-  'chat.e2e_desc': 'Messages are encrypted with hybrid quantum-safe encryption (X25519 + Kyber KEM). Only you and the recipient can read them.',
+  'chat.e2e_desc': "Private messages use X25519 key agreement and Ed25519 signatures. Compare safety numbers through a trusted channel.",
+  'auth.repair_device': "Sign in on the device that completed the reset. If lost, ask the administrator for another reset.",
+  'profile.presentation_unlock_reminder': "Text appearance is locked. Enter your text appearance password here to unlock it.",
+  'profile.presentation_reminder_close': "Dismiss reminder",
+  'profile.presentation_reminder_opt_out': "Don’t remind me again",
+  'chat.open_encrypted_attachment': "Open encrypted attachment",
+  'chat.group_attachment_limit': "Each encrypted attachment can be up to 64 MiB.",
   'chat.decrypt_failed': 'Unable to decrypt this message',
 
   // Password

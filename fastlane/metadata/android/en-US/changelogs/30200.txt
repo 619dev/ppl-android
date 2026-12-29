@@ -1,0 +1,1 @@
+Upgrade clients and server to 3.2.0 together. Group images, videos, voice notes and documents are encrypted before upload, up to 64 MiB each. Senders publish group keys on demand. Private attachments and older group files retain their previous handling.

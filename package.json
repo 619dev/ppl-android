@@ -1,7 +1,7 @@
 {
   "name": "paperphone-lite-android",
   "private": true,
-  "version": "3.1.8",
+  "version": "3.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test:media-cache": "node tests/mediaCache.test.cjs",
     "test:i18n": "node tests/securityI18n.test.cjs",
-    "test:security": "node tests/authenticatedMessaging.test.cjs && node tests/signedGroups.test.cjs && node tests/sync.test.cjs"
+    "test:security": "node tests/authenticatedMessaging.test.cjs && node tests/signedGroups.test.cjs && node tests/sync.test.cjs && node tests/groupAttachments.test.cjs && node tests/identityRepair.test.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",

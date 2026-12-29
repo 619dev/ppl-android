@@ -30,8 +30,18 @@ export async function importGroupDistribution(group: string, distribution: any) 
   storeSenderKey(group, payload.from, payload.key, payload.epoch, payload.from === own, true)
 }
 
-export async function fetchGroupKeys(group: string) {
+const keyFetches = new Map<string, Promise<void>>()
+export function fetchGroupKeys(group: string): Promise<void> {
   const owner = me()
+  const name = `${owner}:${group}`
+  const pending = keyFetches.get(name)
+  if (pending) return pending
+  const task = fetchKeys(group, owner).finally(() => keyFetches.delete(name))
+  keyFetches.set(name, task)
+  return task
+}
+
+async function fetchKeys(group: string, owner: string | undefined) {
   const result = await get(`/api/groups/${group}/sender-keys`)
   requireAccount(owner)
   for (const distribution of result.keys || []) {
@@ -76,7 +86,7 @@ export function ensureGroupSenderKey(group: string): Promise<ReturnType<typeof g
     for (const member of detail.members) {
       if (!member.ik_pub || !member.kem_pub) throw new SecurityError('grouptrust.member_changed', { id: member.nickname || member.id })
       const body = JSON.stringify({ domain: 'PaperPhone-group-key-v1', group, from: me(), to: member.id, epoch, ik: keys.ik_pub, sign: keys.sign_pub, key })
-      const pair = await encryptSignedPair(member.id, member.ik_pub, member.kem_pub, body, 'group_sender_key', { groupDistribution: true })
+      const pair = await encryptSignedPair(member.id, member.ik_pub, member.kem_pub, body, 'group_sender_key', { groupDistribution: true, groupRecipientOnly: true })
       distributions.push({ to_id: member.id, encrypted_key: member.id === me() ? pair.self_ciphertext : pair.ciphertext, header: member.id === me() ? pair.self_header : pair.header })
     }
     requireAccount(owner)

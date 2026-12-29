@@ -4,6 +4,20 @@
 
 This file records Android releases of `ppl-android` based on [619dev/PaperPhoneLite](https://github.com/619dev/PaperPhoneLite). The copied PaperPhonePlus Android 2.x history was removed because its LiveKit calling, Moments, Timeline, and Android-Keystore-cache descriptions do not apply to the current PaperPhoneLite 3.x client.
 
+## 3.2.0 — 2026-12-30
+
+升级客户端和服务端至 3.2.0 后，群聊图片、视频、语音和文档在上传前加密，每件上限 64 MiB。群发送密钥按需发布。私聊附件及旧群文件沿用原有传输方式。
+
+管理员可在配套服务端重置账号身份密钥。重置会撤销所有设备会话，重新登录后需与好友核对安全号码，旧消息可能无法解密。文本外观锁定后可在「个人信息 → 消息隐私」手动解锁。
+
+媒体缓存支持 IndexedDB 回退、取消下载及重连复用。个人信息页底部从软件包读取版本号。
+
+Upgrade clients and server to 3.2.0 together. Group images, videos, voice notes and documents are encrypted before upload, up to 64 MiB each. Senders publish group keys on demand. Private attachments and older group files retain their previous handling.
+
+A server administrator can reset an account’s identity keys. This revokes all sessions. Sign in again and recheck safety numbers with contacts. Earlier messages may become unreadable. Unlock text appearance in Profile → Message privacy.
+
+Media caching supports IndexedDB fallback, download cancellation and reuse after reconnect. Profile displays the package version.
+
 ## 3.1.8 — 2026-11-26
 
 - 同步上游 Lite 前端 `db9fb80`，统一聊天、身份验证、群消息状态、二维码及语言选择的图标。

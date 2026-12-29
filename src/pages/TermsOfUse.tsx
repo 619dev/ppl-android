@@ -19,7 +19,7 @@ export default function TermsOfUse() {
           <Shield size={36} /><h2>PaperPhoneLite</h2>
           <p>{zh ? '轻量级、Tor-only 的端到端加密通讯工具' : 'Lightweight, Tor-only, end-to-end encrypted messaging'}</p>
         </div>
-        <div className="privacy-updated">{zh ? '更新日期：2026年11月20日' : 'Updated November 20, 2026'}</div>
+        <div className="privacy-updated">{zh ? '更新日期：2026年12月30日' : 'Updated December 30, 2026'}</div>
 
         <Section icon={<FileText size={20} />} title={zh ? '1. 条款适用与接受' : '1. Acceptance and Scope'}>
           <p>{zh
@@ -29,14 +29,17 @@ export default function TermsOfUse() {
 
         <Section icon={<Network size={20} />} title={zh ? '2. 服务与发行范围' : '2. Service and Distribution'}>
           <p>{zh
-            ? '本项目提供私聊、群聊、联系人、加密消息、语音消息、附件、消息同步、定时删除、二维码、两步验证和拉黑；Android 还可使用 ntfy 接收后台通知。不提供朋友圈、时间线、公开内容发布、举报审核后台、语音或视频通话。iOS 不使用 APNs，当前不提供系统后台远程通知；Android 与 iOS 均不集成 Apple 或 Google 推送服务。生产客户端必须内嵌 Tor，并仅连接由用户选择的 v3 .onion 服务地址。iOS 版本计划通过 Apple App Store 发布；Android 可通过 F-Droid 或项目 GitHub Releases 获取，不通过 Google Play。'
-            : 'The project provides private and group chat, contacts, encrypted messaging, voice messages, attachments, synchronization, expiring messages, QR features, two-factor authentication, and blocking; Android can additionally use ntfy for background notifications. It provides no social feed, timeline, public publishing, report-review dashboard, or voice/video calling. iOS does not use APNs and currently provides no system background remote notifications; neither Android nor iOS integrates Apple or Google push services. Production clients must embed Tor and connect only to a user-selected v3 .onion server. iOS distribution is intended for the Apple App Store, while Android builds are available through F-Droid and the project’s GitHub Releases.'}</p>
+            ? '本项目提供私聊、群聊、联系人、加密消息、语音消息、附件、消息同步、定时删除、二维码、两步验证和拉黑；Android 还可使用 ntfy 接收后台通知。不提供朋友圈、时间线、公开内容发布、举报审核后台、语音或视频通话。iOS 可选用 Bark 接收后台提醒。生产客户端必须内嵌 Tor，并仅连接由用户选择的 v3 .onion 服务地址。iPhone 和 iPad 版已在 Apple App Store 上架；Android 可通过 F-Droid 或项目 GitHub Releases 获取，不通过 Google Play。'
+            : 'The project provides private and group chat, contacts, encrypted messaging, voice messages, attachments, synchronization, expiring messages, QR features, two-factor authentication, and blocking; Android can additionally use ntfy for background notifications. It provides no social feed, timeline, public publishing, report-review dashboard, or voice/video calling. iOS users can opt into Bark notifications. Production clients must embed Tor and connect only to a user-selected v3 .onion server. The iPhone and iPad app is available on the Apple App Store, while Android builds are available through F-Droid and the project’s GitHub Releases.'}</p>
         </Section>
 
         <Section icon={<Lock size={20} />} title={zh ? '3. 账号、密钥与安全责任' : '3. Accounts, Keys, and Security'}>
           <p>{zh
             ? '您应保护密码、两步验证恢复码、设备和本地加密密钥。丢失密钥、额外消息密码或恢复码可能导致数据无法解密或账号无法恢复。请在首次敏感通信前核对安全号码。端到端加密降低内容暴露风险，但不能防止设备被控制、截图、收件人转发、恶意服务器元数据分析或错误配置。Tor 可隐藏网络来源，但不保证绝对匿名。'
             : 'You are responsible for safeguarding passwords, two-factor recovery codes, devices, and local encryption keys. Losing keys, an extra message password, or recovery codes may make data or an account unrecoverable. Verify safety numbers before sensitive communication. End-to-end encryption reduces content exposure but cannot prevent device compromise, screenshots, recipient forwarding, malicious-server metadata analysis, or misconfiguration. Tor conceals network origin but does not guarantee absolute anonymity.'}</p>
+          <p>{zh
+            ? '启用管理后台后，运营者可以查看用户名、注册时间、最近在线时间、群名和人数，修复单向好友关系或重置单个账号的身份密钥。重置会撤销该账号所有会话，旧消息可能无法解密。请在选定设备上重新登录，并与好友重新核对安全号码。'
+            : 'When the administration console is enabled, operators can view usernames, registration and last online times, group names and member counts. They can repair one-sided friendships or reset an account’s identity keys. A reset revokes all sessions for that account and may make older messages unreadable. Sign in again on your chosen device and verify safety numbers with contacts.'}</p>
         </Section>
 
         <Section icon={<UserX size={20} />} title={zh ? '4. 可接受使用' : '4. Acceptable Use'}>

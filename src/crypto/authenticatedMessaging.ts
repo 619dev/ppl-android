@@ -33,7 +33,7 @@ async function checkPeer(id: string, ik: string, sign: string) {
   }
 }
 
-export async function encryptSignedPair(to: string, ik: string, sign: string, body: string, type: string, options?: { groupDistribution?: boolean }) {
+export async function encryptSignedPair(to: string, ik: string, sign: string, body: string, type: string, options?: { groupDistribution?: boolean; groupRecipientOnly?: boolean }) {
   const keys = getKeys()
   if (!keys) throw new SecurityError('crypto.local_keys')
   if (!(options?.groupDistribution && type === 'group_sender_key')) await checkPeer(to, ik, sign)
@@ -44,6 +44,12 @@ export async function encryptSignedPair(to: string, ik: string, sign: string, bo
     const fields = [DOMAIN, from, to, type, copy, keys!.ik_pub, ik, keys!.sign_pub, encrypted.header, encrypted.ciphertext]
     const signature = await signMessage(new TextEncoder().encode(JSON.stringify(fields)), keys!.sign_priv)
     return { ciphertext: encrypted.ciphertext, header: PREFIX + JSON.stringify({ fields: fields.slice(0, 9), signature }) }
+  }
+  if (options?.groupDistribution && options.groupRecipientOnly) {
+    const own = to === from
+    const sealed = await seal(own ? keys.ik_pub : ik, own ? 'self' : 'recipient')
+    return own ? { ciphertext: '', header: '', self_ciphertext: sealed.ciphertext, self_header: sealed.header }
+      : { ciphertext: sealed.ciphertext, header: sealed.header, self_ciphertext: '', self_header: '' }
   }
   const recipient = await seal(ik, 'recipient')
   const self = await seal(keys.ik_pub, 'self')

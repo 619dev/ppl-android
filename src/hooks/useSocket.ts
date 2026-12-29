@@ -10,7 +10,7 @@ import { playMessageSound, showBrowserNotification, getMessagePreview } from '..
 import { getKeys } from '../crypto/keystore'
 import { decryptSignedMessage } from '../crypto/authenticatedMessaging'
 import { clearGroupSenderKeys, retireOwnSenderKeys } from '../crypto/groupCrypto'
-import { decryptGroupMessage, fetchGroupKeys, importGroupDistribution, ensureGroupSenderKey, MissingGroupKey } from '../crypto/signedGroups'
+import { decryptGroupMessage, fetchGroupKeys, importGroupDistribution, MissingGroupKey } from '../crypto/signedGroups'
 import { get } from '../api/http'
 import { decodeMessagePayload } from '../utils/messagePayload'
 import { unprotectPresentationText } from '../crypto/presentationCrypto'
@@ -46,8 +46,6 @@ function recoverGroups(): Promise<void> {
       if (useStore.getState().user?.id !== owner) return
       await fetchGroupKeys(group.id).catch(() => {})
       await retryDecryptGroupMessages(group.id)
-      // Offline members may have missed the rotation event: always read epoch.
-      await ensureGroupSenderKey(group.id).catch(error => console.warn('[Group] Key update pending:', error))
     }
   })().finally(() => { recoveryJobs.delete(owner) })
   recoveryJobs.set(owner, job)
@@ -278,8 +276,8 @@ export function useSocket() {
     const unsubSKRotate = onWs('sender_key_rotate', async data => {
       if (!data.group_id) return
       const myId = useStore.getState().user?.id
+      // Publish the next key only when this member sends a message.
       if (myId) retireOwnSenderKeys(data.group_id, myId)
-      await ensureGroupSenderKey(data.group_id).catch(error => console.warn('[Group] Rotation pending; sending blocked:', error))
       // Run outside this sequenced event handler: sync itself dispatches queued events.
       void syncMessages().catch(error => console.warn('[Group] Rotation catch-up failed:', error))
     })

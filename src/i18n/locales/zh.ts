@@ -301,7 +301,13 @@ export const zh: Record<string, string> = {
   // Chat encryption
   'chat.settings': '聊天设置',
   'chat.e2e_enabled': '端到端加密已启用',
-  'chat.e2e_desc': '消息使用混合量子安全加密（X25519 + Kyber KEM），只有你和对方可以读取。',
+  'chat.e2e_desc': "私聊消息使用 X25519 加密协商和 Ed25519 签名。请通过可信渠道核对安全号码。",
+  'auth.repair_device': "请使用完成密钥重置的设备登录。若已丢失，请联系管理员再次重置。",
+  'profile.presentation_unlock_reminder': "检测到您未解锁文本外观，在这里输入文本外观密码解锁。",
+  'profile.presentation_reminder_close': "关闭提示",
+  'profile.presentation_reminder_opt_out': "下次不再提示",
+  'chat.open_encrypted_attachment': "打开加密附件",
+  'chat.group_attachment_limit': "每个加密附件最多 64 MiB。",
   'chat.decrypt_failed': '无法解密此消息',
 
   // Password

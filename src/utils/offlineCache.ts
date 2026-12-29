@@ -1,3 +1,4 @@
+import { storeMedia } from './mediaStorage'
 import { cachedMediaBlob, MEDIA_CACHE_NAME } from './mediaCache'
 export { MEDIA_CACHE_NAME } from './mediaCache'
 const DATA_PREFIX = 'pp_offline_data:'
@@ -51,7 +52,6 @@ function collectMediaUrls(value: unknown, urls: Set<string>, depth = 0): void {
 }
 
 export async function cacheMediaIn(value: unknown): Promise<void> {
-  if (!('caches' in window)) return
   const urls = new Set<string>()
   collectMediaUrls(value, urls)
   if (urls.size === 0) return
@@ -65,6 +65,7 @@ export async function clearOfflineCache(): Promise<void> {
     .filter(key => key.startsWith(prefix) || key === 'pp_msg_cache')
     .forEach(key => localStorage.removeItem(key))
 
+  await storeMedia(null).catch(() => {})
   if ('caches' in window) {
     const names = await caches.keys()
     await Promise.all(names.filter(name => name === MEDIA_CACHE_NAME || name === 'paperphone-media-v2' || name === STICKER_CACHE_NAME).map(name => caches.delete(name)))
